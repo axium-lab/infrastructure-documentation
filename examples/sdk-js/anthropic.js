@@ -19,8 +19,8 @@ const client = new Anthropic(
   MOCK
     ? { apiKey: 'sk-mock-key-01', baseURL: 'https://api.llm-mock.dev/anthropic' }
     : {
-        apiKey: 'ax_47e6bf4de076062f5f4e8bb95c74773c1e842c2c',
-        baseURL: 'http://localhost:3000/v1/proxy-apps/5ef0597a-45c5-4dae-a500-08b5959ccec9/anthropic',
+        apiKey: 'ax_0f8ab059d9678051db79a5db7c439208c8134890',
+        baseURL: 'https://axium-foundry-api.jollystone-fb421088.swedencentral.azurecontainerapps.io/v1/proxy-apps/1c901f2c-83ec-4b0f-adfa-51eae0b79241/anthropic',
       },
 );
 

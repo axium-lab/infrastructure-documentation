@@ -28,14 +28,14 @@ import Anthropic from '@anthropic-ai/sdk';
 // anthropic-version / anthropic-beta headers travel unchanged.
 
 const PROXY_APP_ID = 'proxy-app-id';
-const API_KEY = 'ax_344-example';
+const API_KEY = 'ax_0f8ab059d9678051db79a5db7c439208c8134890';
 
 // Deployments of the Foundry resource, named exactly as in the portal.
 // GPT_DEPLOYMENT goes through /openai, CLAUDE_DEPLOYMENT through /anthropic.
 const GPT_DEPLOYMENT = 'gpt-5-nano';
 const CLAUDE_DEPLOYMENT = 'claude-haiku-4-5';
 
-const PROXY = `http://localhost:3000/v1/proxy-apps/${PROXY_APP_ID}`;
+const PROXY = `https://axium-foundry-api.jollystone-fb421088.swedencentral.azurecontainerapps.io/v1/proxy-apps/1c901f2c-83ec-4b0f-adfa-51eae0b79241/anthropic`;
 
 // OpenAI gate. The /v1 segment is optional in the proxy; the SDK appends
 // /responses, /chat/completions, /models, /files.

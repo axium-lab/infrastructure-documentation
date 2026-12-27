@@ -57,3 +57,17 @@
 .pill-optional { background: rgba(59, 130, 246, 0.15); color: #1d4ed8; }
 [data-md-color-scheme="slate"] .pill-required { color: #fdba74; }
 [data-md-color-scheme="slate"] .pill-optional { color: #93c5fd; }
+
+/* Release channel chips */
+.pill-stable { background: rgba(22, 163, 74, 0.15); color: #15803d; }
+.pill-rc { background: rgba(217, 119, 6, 0.18); color: #b45309; }
+[data-md-color-scheme="slate"] .pill-stable { color: #86efac; }
+[data-md-color-scheme="slate"] .pill-rc { color: #fcd34d; }
+
+/* Console screenshots */
+.md-typeset figure.screenshot { margin: 1.2em 0; }
+.md-typeset figure.screenshot img {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 18px rgba(15, 21, 38, 0.10);
+}
