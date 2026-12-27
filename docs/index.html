@@ -1816,10 +1816,34 @@ same for tools: an MCP gateway in front of the MCP servers and HTTP APIs your
 AI clients call.</p>
 <div class="admonition info">
 <p class="admonition-title">Versions</p>
-<p>Stable: <strong>4.0.2</strong> · Release candidate: <strong>5.0.0-rc</strong>. This documentation
-describes 5.0.0-rc and marks what is not in the stable version yet with
-<span class="pill pill-rc">5.0.0-rc</span>.
-<a href="releases/">Versions &amp; releases</a> explains the two channels and their tags.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Latest version</th>
+<th>Image tag that always follows it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="pill pill-stable">stable</span></td>
+<td><strong>4.0.2</strong></td>
+<td><code>latest</code></td>
+</tr>
+<tr>
+<td><span class="pill pill-rc">rc</span></td>
+<td><strong>5.0.0-rc</strong></td>
+<td><code>latest-rc</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pull <code>quay.io/axiumlab/core:latest</code> and <code>quay.io/axiumlab/ui:latest</code> for
+the newest stable release, or <code>:latest-rc</code> for the newest release
+candidate. To stay on one exact version, use its own tag instead
+(<code>v4.0.2</code>, <code>v5.0.0-rc</code>).</p>
+<p>This documentation describes 5.0.0-rc and marks what is not in the stable
+version yet with <span class="pill pill-rc">5.0.0-rc</span>.
+<a href="releases/">Versions &amp; releases</a> explains the channels and every tag.</p>
 </div>
 <div class="grid cards">
 <ul>
