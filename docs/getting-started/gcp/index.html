@@ -1915,7 +1915,7 @@
 
 
 <h1 id="install-on-google-cloud">Install on Google Cloud<a class="headerlink" href="#install-on-google-cloud" title="Permanent link">&para;</a></h1>
-<p><code>infra-gcp/gcp.sh</code> installs Axium in a Google Cloud project from Cloud Shell:
+<p><code>deploy/gcp/gcp.sh</code> installs Axium in a Google Cloud project from Cloud Shell:
 a Cloud SQL (PostgreSQL 17) instance, and the core and the ui as two Cloud Run
 services. It is meant to be pasted and waited on, and it is <strong>idempotent</strong>: you
 can re-run it to upgrade versions without losing the database or the master
@@ -1923,7 +1923,7 @@ key.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <p>Open <a href="https://shell.cloud.google.com">Cloud Shell</a> in the target project and
 run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wget<span class="w"> </span>https://raw.githubusercontent.com/axium-lab/infrastructure-documentation/refs/heads/main/infra-gcp/gcp.sh<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wget<span class="w"> </span>https://raw.githubusercontent.com/axium-lab/infrastructure-documentation/refs/heads/main/deploy/gcp/gcp.sh<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>gcp.sh<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">TAG</span><span class="o">=</span>v4.0.2<span class="w"> </span>./gcp.sh
 </code></pre></div>
@@ -2122,7 +2122,7 @@ run:</p>
 </li>
 </ul>
 <h2 id="several-environments-in-one-project">Several environments in one project<a class="headerlink" href="#several-environments-in-one-project" title="Permanent link">&para;</a></h2>
-<p><code>infra-gcp/gcp-environments.sh</code> is the same installer with an environment
+<p><code>deploy/gcp/gcp-environments.sh</code> is the same installer with an environment
 prefix. It asks for a name (<code>dev</code>, <code>test</code>, <code>pre</code>, …) and creates
 <code>&lt;env&gt;-axium-core</code>, <code>&lt;env&gt;-axium-ui</code> and a database <code>&lt;env&gt;-axium-api</code> <strong>inside
 the same Cloud SQL instance</strong>, which is the only piece that costs money to
@@ -2135,7 +2135,7 @@ service on re-runs. The database user and its password are shared by every
 environment: a new environment reads the password from any core already
 deployed against the same instance, so adding one never rotates it.</p>
 <h2 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">&para;</a></h2>
-<p>Use <code>infra-gcp/update.sh</code>. It is covered in <a href="../../operations/upgrading/#on-google-cloud">Upgrading</a>.</p>
+<p>Use <code>deploy/gcp/update.sh</code>. It is covered in <a href="../../operations/upgrading/#on-google-cloud">Upgrading</a>.</p>
 <h2 id="cost-notes">Cost notes<a class="headerlink" href="#cost-notes" title="Permanent link">&para;</a></h2>
 <p>With the defaults, idle cost is dominated by the Cloud SQL instance
 (<code>db-f1-micro</code>, always on). Both Cloud Run services scale to zero. The first
