@@ -1,0 +1,57 @@
+name: axium
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: axium
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: axium-api
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axium -d axium-api"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  core:
+    # Release candidate: quay.io/axiumlab/core:latest-rc
+    image: quay.io/axiumlab/core:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://axium:${POSTGRES_PASSWORD}@db:5432/axium-api
+      MASTER_ENCRYPTION_KEY: "${MASTER_ENCRYPTION_KEY:?generate it with: openssl rand -hex 32}"
+      AXIUM_LICENSE: ${AXIUM_LICENSE:-}
+      # Only when a reverse proxy terminates TLS in front of the core:
+      # TRUST_PROXY: "true"
+      # PUBLIC_BASE_URL: https://axium-api.your-domain.com
+    healthcheck:
+      # The image has no curl or wget; bun is the available HTTP client.
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/v1/install/status').then(r => r.json()).then(j => process.exit(j.data.state === 'installed' ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  ui:
+    # Release candidate: quay.io/axiumlab/ui:latest-rc
+    image: quay.io/axiumlab/ui:latest
+    restart: unless-stopped
+    depends_on:
+      - core
+    ports:
+      - "3001:3001"
+    environment:
+      # Resolved by the browser, not by this container. Must be reachable from
+      # the outside and end in /v1 with no trailing slash.
+      API_URL: ${API_URL:-http://localhost:3000/v1}
+
+volumes:
+  pgdata:
